@@ -1,0 +1,456 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ================= NAV ================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+}
+
+#nav-left button,
+#nav-right button {
+    margin: 5px;
+}
+
+#nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ================= CONTENEDOR ================= */
+#app {
+    padding: 20px;
+}
+
+/* ================= TITULOS ================= */
+h2 {
+    margin-bottom: 10px;
+}
+
+h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* ================= INPUTS ================= */
+input, select, textarea {
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 6px;
+    width: 220px;
+}
+
+/* ================= BOTONES BASE ================= */
+button {
+    border: none;
+    padding: 8px 14px;
+    margin: 5px 5px 5px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    background: #2563eb;
+}
+
+/* ===================================================== */
+/* ================= BOTONES PRO ======================== */
+/* ===================================================== */
+
+.btn {
+    font-weight: bold;
+}
+
+/* 🔵 PRIMARY */
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+/* 🔴 DANGER */
+.btn-danger {
+    background: #dc2626;
+    color: white;
+}
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* ⚪ SECONDARY */
+.btn-secondary {
+    background: #6b7280;
+    color: white;
+}
+.btn-secondary:hover {
+    background: #4b5563;
+}
+
+/* ================= TABLAS ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    font-weight: bold;
+}
+
+/* ================= DASHBOARD ================= */
+.dashboard-cards {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.card {
+    flex: 1;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* ================= ALERTAS ================= */
+.alert {
+    padding: 10px;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+/* ================= SCROLL ================= */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+}
+
+/* ===================================================== */
+/* ================= DARK MODE ========================== */
+/* ===================================================== */
+
+body.dark {
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+body.dark nav {
+    background: #161b22;
+    border-bottom: 1px solid #30363d;
+}
+
+/* inputs */
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #161b22;
+    border: 1px solid #30363d;
+    color: #e6edf3;
+}
+
+/* 🔥 BOTONES DARK */
+body.dark .btn-primary {
+    background: #1f6feb;
+}
+body.dark .btn-primary:hover {
+    background: #388bfd;
+}
+
+body.dark .btn-danger {
+    background: #da3633;
+}
+body.dark .btn-danger:hover {
+    background: #f85149;
+}
+
+body.dark .btn-secondary {
+    background: #30363d;
+}
+body.dark .btn-secondary:hover {
+    background: #484f58;
+}
+
+/* 🔥 TABLAS DARK */
+body.dark table {
+    background: #161b22;
+    border: 1px solid #30363d;
+}
+
+body.dark th {
+    background: #21262d;
+    color: #58a6ff;
+    border-bottom: 2px solid #30363d;
+}
+
+body.dark td {
+    border-bottom: 1px solid #2d333b;
+}
+
+body.dark tr:nth-child(even) {
+    background: #0d1117;
+}
+
+body.dark tr:hover {
+    background: #1c2128;
+}
+
+body.dark .card {
+    background: #1e1e1e;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+body.dark canvas {
+    background: #161b22;
+    border: 1px solid #30363d;
+}
+
+/* ===================================================== */
+/* ================= LIGHT MODE ========================= */
+/* ===================================================== */
+
+body.light {
+    background: #f5f7fa;
+    color: #111;
+}
+
+body.light nav {
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+/* inputs */
+body.light input,
+body.light select,
+body.light textarea {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    color: #111;
+}
+
+/* 🔥 TABLAS LIGHT */
+body.light table {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+}
+
+body.light th {
+    background: #f3f4f6;
+    color: #111827;
+    border-bottom: 2px solid #d1d5db;
+}
+
+body.light td {
+    border-bottom: 1px solid #e5e7eb;
+}
+
+body.light tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+body.light tr:hover {
+    background: #e0e7ff;
+}
+
+body.light .card {
+    background: #ffffff;
+    border: 1px solid #ddd;
+}
+
+body.light canvas {
+    background: #ffffff;
+    border: 1px solid #ddd;
+}
+
+/* ===================================================== */
+/* ================= INVENTARIO PRO ===================== */
+/* ===================================================== */
+
+/* ===== DARK MODE ===== */
+body.dark .stock-bajo {
+    background-color: #3b0d0d !important;
+    color: #ff7b72 !important;
+    font-weight: bold;
+}
+
+body.dark .stock-medio {
+    background-color: #3b2f0d !important;
+    color: #f2cc60 !important;
+    font-weight: bold;
+}
+
+body.dark .stock-ok {
+    background-color: #0d3b1a !important;
+    color: #3fb950 !important;
+    font-weight: bold;
+}
+
+/* ===== LIGHT MODE ===== */
+body.light .stock-bajo {
+    background-color: #fee2e2 !important;
+    color: #b91c1c !important;
+    font-weight: bold;
+}
+
+body.light .stock-medio {
+    background-color: #fef9c3 !important;
+    color: #92400e !important;
+    font-weight: bold;
+}
+
+body.light .stock-ok {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    font-weight: bold;
+}
+
+body.dark .stock-bajo { border-left: 4px solid #ff7b72; }
+body.dark .stock-medio { border-left: 4px solid #f2cc60; }
+body.dark .stock-ok { border-left: 4px solid #3fb950; }
+
+body.light .stock-bajo { border-left: 4px solid #dc2626; }
+body.light .stock-medio { border-left: 4px solid #f59e0b; }
+body.light .stock-ok { border-left: 4px solid #16a34a; }
+
+tr.stock-bajo:hover {
+    filter: brightness(1.1);
+}
+
+tr.stock-medio:hover {
+    filter: brightness(1.1);
+}
+
+tr.stock-ok:hover {
+    filter: brightness(1.1);
+}
+
+img {
+    width: 250px;
+    height: 175px;
+}
+
+/* ===================================================== */
+/* ================= HEADER LOGO ======================== */
+/* ===================================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* 🔥 IMAGEN */
+.logo-img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px #1f6feb);
+}
+
+/* 🔥 TEXTO */
+.logo-text h1 {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+/* ILLUMI blanco */
+body.dark .logo-text h1 {
+    color: #ffffff;
+}
+
+/* NATTE azul */
+.logo-text h1 span {
+    color: #1f6feb;
+}
+
+/* subtitulo */
+.logo-text p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* LIGHT MODE */
+body.light .logo-text h1 {
+    color: #111;
+}
+
+body.light .logo-text h1 span {
+    color: #2563eb;
+}
+
+/* NAV LAYOUT */
+#navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* IZQUIERDA */
+#nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* BOTONES */
+#menu-buttons button {
+    margin-right: 8px;
+}
+
+/* LOGO */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-text h1 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.logo-text span {
+    color: #1f6feb;
+}
+
+.logo-text p {
+    font-size: 11px;
+    margin: 0;
+    opacity: 0.7;
+}

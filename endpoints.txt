@@ -1,0 +1,162 @@
+http://localhost:8081/swagger-ui/index.html#/
+auth-controller
+POST
+/auth/register
+POST
+/auth/login
+Schemas
+AuthRequest{
+username	[...]
+password	[...]
+}
+
+http://localhost:8082/swagger-ui/index.html#/
+componente-controller
+GET
+/componentes/{id}
+PUT
+/componentes/{id}
+DELETE
+/componentes/{id}
+GET
+/componentes
+POST
+/componentes
+GET
+/componentes/buscar/valor
+GET
+/componentes/buscar/nombre
+GET
+/componentes/buscar/encapsulado
+tipo-componente-controller
+GET
+/tipos
+POST
+/tipos
+
+Schemas
+Componente{
+idComponente	[...]
+nombreComponente	[...]
+tipo	TipoComponente{
+idTipo	integer($int64)
+nombreTipo	[...]
+descripcion	[...]
+}
+valorNominal	string
+tolerancia	[...]
+potenciaVoltaje	[...]
+encapsulado	[...]
+fabricante	[...]
+precioCompra	[...]
+precioVenta	[...]
+descripcionTecnica	[...]
+fechaRegistro	[...]
+estado	[...]
+}
+TipoComponente{
+idTipo	[...]
+nombreTipo	[...]
+descripcion	[...]
+}
+
+
+
+http://localhost:8083/swagger-ui/index.html#/
+inventario-controller
+PUT
+/inventario/{id}
+DELETE
+/inventario/{id}
+GET
+/inventario
+POST
+/inventario
+POST
+/inventario/descontar
+GET
+/inventario/stock
+GET
+/inventario/componente/{idComponente}
+
+Schemas
+Inventario{
+idInventario	[...]
+idComponente	[...]
+cantidadDisponible	[...]
+stockMinimo	[...]
+fechaActualizacion	[...]
+}
+
+http://localhost:8084/swagger-ui/index.html#/
+venta-controller
+GET
+/ventas
+POST
+/ventas
+
+Schemas
+DetalleRequest{
+idComponente	[...]
+cantidad	[...]
+precioUnitario	[...]
+}
+VentaRequest{
+idCliente	[...]
+idUsuario	[...]
+metodoPago	[...]
+detalles	[...]
+}
+Venta{
+idVenta	[...]
+fechaVenta	[...]
+idCliente	[...]
+idUsuario	[...]
+subtotal	[...]
+impuestos	[...]
+total	[...]
+metodoPago	[...]
+estadoVenta	[...]
+}
+
+
+http://localhost:8085/swagger-ui/index.html#/
+cliente-controller
+GET
+/clientes/{id}
+PUT
+/clientes/{id}
+DELETE
+/clientes/{id}
+GET
+/clientes
+POST
+/clientes
+
+Cliente{
+idCliente	[...]
+nombre	[...]
+apellido	[...]
+telefono	[...]
+correo	[...]
+direccion	[...]
+rfc	[...]
+fechaRegistro	[...]
+estado	[...]
+}
+
+
+http://localhost:8086/swagger-ui/index.html#/
+report-controller
+GET
+/reports/ventas
+
+Schemas
+VentaDTO{
+idVenta	integer($int64)
+idCliente	[...]
+idUsuario	[...]
+total	[...]
+}
+
+

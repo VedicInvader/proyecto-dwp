@@ -1,0 +1,95 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - rabbitmq
+
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://172.17.0.1:3306/illuminatte?useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME={DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - rabbitmq
+
+  catalog-service:
+    build: ./catalog-service
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://172.17.0.1:3306/illuminatte?useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME={DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - rabbitmq
+
+  inventory-service:
+    build: ./inventory-service
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://172.17.0.1:3306/illuminatte?useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME={DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
+      - SPRING_RABBITMQ_HOST=rabbitmq
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - rabbitmq
+
+  sales-service:
+    build: ./sales-service
+    ports:
+      - "8084:8084"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://172.17.0.1:3306/illuminatte?useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME={DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
+      - SPRING_RABBITMQ_HOST=rabbitmq
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - rabbitmq
+
+  customers-service:
+    build: ./customers-service
+    ports:
+      - "8085:8085"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://172.17.0.1:3306/illuminatte?useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME={DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - rabbitmq
+
+  reports-service:
+    build: ./reports-service
+    ports:
+      - "8086:8086"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://172.17.0.1:3306/illuminatte?useSSL=false&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME={DB_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASSWORD}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - rabbitmq
+

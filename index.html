@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illuminatte - Componentes Electrónicos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header con logo y switch de modo oscuro -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo-triangle">
+                        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Triángulo -->
+                            <path d="M30 5 L55 50 L5 50 Z" fill="#0066cc" stroke="white" stroke-width="2"/>
+                            <!-- Ojo -->
+                            <circle cx="30" cy="35" r="8" fill="white"/>
+                            <circle cx="30" cy="35" r="4" fill="#1a1a1a"/>
+                            <circle cx="32" cy="33" r="1.5" fill="white"/>
+                            <!-- Pequeño circuito en el ojo -->
+                            <path d="M26 35 L34 35 M30 31 L30 39" stroke="#0066cc" stroke-width="1" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ILLUMI<span>NATTE</span></h1>
+                        <p>⚡ Componentes Electrónicos ⚡</p>
+                    </div>
+                </div>
+                
+                <!-- SWITCH DE MODO OSCURO -->
+                <div class="theme-switch-wrapper">
+                    <span class="theme-icon">☀️</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <span class="theme-icon">🌙</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú de navegación -->
+        <nav class="menu">
+            <button onclick="cambiarVista('puntoVenta')" id="btnPuntoVenta" class="active">
+                <span class="icon">💰</span>
+                <span class="text">Punto de Venta</span>
+            </button>
+            <button onclick="cambiarVista('reportes')" id="btnReportes">
+                <span class="icon">📊</span>
+                <span class="text">Reportes</span>
+            </button>
+            <button onclick="cambiarVista('inventario')" id="btnInventario">
+                <span class="icon">📦</span>
+                <span class="text">Inventario</span>
+            </button>
+            <button onclick="cambiarVista('clientes')" id="btnClientes">
+                <span class="icon">👥</span>
+                <span class="text">Clientes</span>
+            </button>
+        </nav>
+
+        <!-- Contenido principal -->
+        <main class="content" id="contenido">
+            <!-- Aquí se carga el contenido dinámicamente -->
+        </main>
+    </div>
+
+    <!-- Modal para formularios -->
+    <div class="modal" id="modal">
+        <div class="modal-content" id="modalContent">
+            <!-- Contenido dinámico del modal -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
